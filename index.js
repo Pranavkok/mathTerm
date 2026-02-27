@@ -36,6 +36,14 @@ while (task !== null && task !== "done") {
             div /= parseInt(arr[i]);
         }
         console.log(`Answer is ${div}`);
+    } else if (arr[0] === "solve") {
+        const expression = arr.slice(1).join(' ');
+        try {
+            const ans = Function(`"use strict"; return (${expression})`)();
+            console.log(`Answer is ${ans}`);
+        } catch (e) {
+            console.log("Invalid expression.");
+        }
     } else if(arr[0] === "help"){
         console.log(`
 Commands:
