@@ -1,6 +1,20 @@
 #!/usr/bin/env node
 const prompt = require("prompt-sync")();
 
+const lengthToBase = {
+    mm: 0.001,
+    cm: 0.01,
+    m: 1,
+    km: 1000,
+    in: 0.0254,
+    inch: 0.0254,
+    ft: 0.3048,
+    foot: 0.3048,
+    yd: 0.9144,
+    yard: 0.9144,
+    mile: 1609.34,
+};
+
 console.log("Calculating ...");
 
 let task = prompt("mathterm > ");
@@ -11,28 +25,28 @@ while (task !== null && task !== "done") {
     if (arr[0] === "add") {
         let sum = 0;
         const n = arr.length;
-        for(let i=1 ; i<n ; i++){
+        for (let i = 1; i < n; i++) {
             sum += parseInt(arr[i]);
         }
         console.log(`Answer is ${sum}`);
     } else if (arr[0] === "sub") {
         let diff = parseInt(arr[1]);
         const n = arr.length;
-        for(let i=2 ; i<n ; i++){
+        for (let i = 2; i < n; i++) {
             diff -= parseInt(arr[i]);
         }
         console.log(`Answer is ${diff}`);
     } else if (arr[0] === "mul") {
         let mul = 1;
         const n = arr.length;
-        for(let i=1 ; i<n ; i++){
+        for (let i = 1; i < n; i++) {
             mul *= parseInt(arr[i]);
         }
         console.log(`Answer is ${mul}`);
     } else if (arr[0] === "div") {
         let div = parseInt(arr[1]);
         const n = arr.length;
-        for(let i=2 ; i<n ; i++){
+        for (let i = 2; i < n; i++) {
             div /= parseInt(arr[i]);
         }
         console.log(`Answer is ${div}`);
@@ -44,19 +58,40 @@ while (task !== null && task !== "done") {
         } catch (e) {
             console.log("Invalid expression.");
         }
-    } else if(arr[0] === "help"){
+    } else if (arr[0] === "convert") {
+        const value = parseFloat(arr[1]);
+        const fromUnit = arr[2];
+        const toUnit = arr[3];
+        const fromFactor = lengthToBase[fromUnit];
+        const toFactor = lengthToBase[toUnit];
+        if (fromFactor != null && toFactor != null) {
+            try {
+                const result = value * (fromFactor / toFactor);
+                console.log(`Answer is ${result}`);
+            } catch (error) {
+                console.log("Invalid units. Supported: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile");
+            }
+        } else {
+            console.log("Invalid units. Supported: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile");
+        }
+    } else if (arr[0] === "help") {
         console.log(`
 Commands:
-  add <n1> <n2> ...   Add numbers        e.g. add 1 2 3
-  sub <n1> <n2> ...   Subtract numbers   e.g. sub 10 3 2
-  mul <n1> <n2> ...   Multiply numbers   e.g. mul 2 3 4
-  div <n1> <n2> ...   Divide numbers     e.g. div 100 5 2
-  help                Show this message
-  done                Exit
+  add <n1> <n2> ...         Add numbers         e.g. add 1 2 3
+  sub <n1> <n2> ...         Subtract numbers    e.g. sub 10 3 2
+  mul <n1> <n2> ...         Multiply numbers    e.g. mul 2 3 4
+  div <n1> <n2> ...         Divide numbers      e.g. div 100 5 2
+  solve <expr>              Evaluate expression e.g. solve 2 + 3 * 4
+  convert <val> <from> <to> Convert units       e.g. convert 100 cm m
+  help                      Show this message
+  done                      Exit
+
+Supported units for convert:
+  Length: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile
         `);
     }
     else {
-        console.log("Invalid command.use 'help' command for any kind of Help");
+        console.log("Invalid command. Use 'help' command for any kind of Help");
     }
 
     task = prompt("mathterm > ");
