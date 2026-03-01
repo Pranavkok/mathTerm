@@ -43,8 +43,12 @@ From here, type any math command and hit enter.
 | Category | Units |
 |---|---|
 | **Length** | `mm`, `cm`, `m`, `km`, `in`/`inch`, `ft`/`foot`, `yd`/`yard`, `mile` |
+| **Weight** | `mg`, `g`, `kg`, `ton`, `oz`, `lb` |
+| **Volume** | `ml`, `l`/`liter`/`litre`, `gal`/`gallon`, `qt`/`quart`, `pt`/`pint`, `cup`, `floz` |
+| **Time** | `ms`, `s`/`sec`, `min`, `hr`/`hour`, `day`, `week`, `month`, `year` |
+| **Temperature** | `c`/`celsius`, `f`/`fahrenheit`, `k`/`kelvin` |
 
-> You can convert between **any** two supported units — e.g. `convert 5 km mile`, `convert 12 in cm`, `convert 1000 mm ft`.
+> You can convert between **any** two units in the same category — e.g. `convert 5 km mile`, `convert 100 f c`, `convert 2 hr min`.
 
 ## Example Session
 
@@ -66,8 +70,14 @@ mathterm > convert 100 cm m
 Answer is 1
 mathterm > convert 5 km mile
 Answer is 3.106855961174092
-mathterm > convert 12 inch ft
-Answer is 0.9999999999999999
+mathterm > convert 212 f c
+Answer is 100
+mathterm > convert 2 hr min
+Answer is 120
+mathterm > convert 5 kg lb
+Answer is 11.023113109243878
+mathterm > convert 1 gal l
+Answer is 3.78541
 mathterm > done
 Goodbye!
 ```
@@ -76,7 +86,8 @@ Goodbye!
 
 - You can pass more than two numbers to any command — it'll chain the operation across all of them
 - Use `solve` for complex expressions with parentheses, operator precedence, decimals, etc.
-- `convert` supports any-to-any conversion between supported units — no need to go through a base unit manually
+- `convert` supports any-to-any conversion within the same category (Length, Weight, Volume, Time, Temperature)
+- Temperature conversions use proper formulas (not just ratios), so `convert 32 f c` gives you exactly `0`
 - Type `help` anytime if you forget the commands
 - Type `done` when you're finished — it'll say goodbye :)
 
