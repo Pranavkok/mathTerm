@@ -46,6 +46,22 @@ while (task !== null && task !== "done") {
         } catch (e) {
             console.log("Invalid expression.");
         }
+    } else if (arr[0] === "rand") {
+        try {
+            if(!isNaN(arr[1]) && !isNaN(arr[2])) {
+                const min = parseInt(arr[1]);
+                const max = parseInt(arr[2]);
+                const ans = Math.floor(Math.random() * (max - min + 1)) + min;
+                console.log(`${ans}`);
+            } else {
+                const min = 0;
+                const max = 100;
+                const ans = Math.floor(Math.random() * (max - min + 1)) + min;
+                console.log(`${ans}`);
+            }
+        } catch (e) {
+            console.log("Invalid expression.");
+        }
     } else if (arr[0] === "percentage") {
         try {
             const part = parseFloat(arr[1]);
