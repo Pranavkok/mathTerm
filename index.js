@@ -96,6 +96,8 @@ Commands:
   solve <expr>               Evaluate expression  e.g. solve 2 + 3 * 4
   convert <val> <from> <to>  Convert units        e.g. convert 100 cm m
   percentage <part> <whole>  Calculate percentage e.g. percentage 10 100
+  rand                       Generate random number between 0 and 100
+  rand <min> <max>           Generate random number e.g. rand 100 1000
   help                       Show this message
   done                       Exit
 
