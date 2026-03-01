@@ -1,19 +1,7 @@
 #!/usr/bin/env node
-const prompt = require("prompt-sync")();
-
-const lengthToBase = {
-    mm: 0.001,
-    cm: 0.01,
-    m: 1,
-    km: 1000,
-    in: 0.0254,
-    inch: 0.0254,
-    ft: 0.3048,
-    foot: 0.3048,
-    yd: 0.9144,
-    yard: 0.9144,
-    mile: 1609.34,
-};
+import { convertUnits, getSupportedUnitsText } from "./Utils/Convert/helpers.js";
+import promptSync from "prompt-sync";
+const prompt = promptSync();
 
 console.log("Calculating ...");
 
@@ -62,17 +50,16 @@ while (task !== null && task !== "done") {
         const value = parseFloat(arr[1]);
         const fromUnit = arr[2];
         const toUnit = arr[3];
-        const fromFactor = lengthToBase[fromUnit];
-        const toFactor = lengthToBase[toUnit];
-        if (fromFactor != null && toFactor != null) {
-            try {
-                const result = value * (fromFactor / toFactor);
-                console.log(`Answer is ${result}`);
-            } catch (error) {
-                console.log("Invalid units. Supported: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile");
-            }
+
+        if (isNaN(value) || !fromUnit || !toUnit) {
+            console.log("Usage: convert <value> <from> <to>  e.g. convert 100 cm m");
         } else {
-            console.log("Invalid units. Supported: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile");
+            const { result, error } = convertUnits(value, fromUnit, toUnit);
+            if (error) {
+                console.log(error);
+            } else {
+                console.log(`Answer is ${result}`);
+            }
         }
     } else if (arr[0] === "help") {
         console.log(`
@@ -87,7 +74,7 @@ Commands:
   done                      Exit
 
 Supported units for convert:
-  Length: mm, cm, m, km, in/inch, ft/foot, yd/yard, mile
+${getSupportedUnitsText()}
         `);
     }
     else {
