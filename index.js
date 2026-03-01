@@ -46,6 +46,15 @@ while (task !== null && task !== "done") {
         } catch (e) {
             console.log("Invalid expression.");
         }
+    } else if (arr[0] === "percentage") {
+        try {
+            const part = parseFloat(arr[1]);
+            const whole = parseFloat(arr[2]);
+            const ans = (part/whole)*100 ;
+            console.log(`Answer is ${ans}`);
+        } catch (e) {
+            console.log("Invalid expression.");
+        }
     } else if (arr[0] === "convert") {
         const value = parseFloat(arr[1]);
         const fromUnit = arr[2];
@@ -64,14 +73,15 @@ while (task !== null && task !== "done") {
     } else if (arr[0] === "help") {
         console.log(`
 Commands:
-  add <n1> <n2> ...         Add numbers         e.g. add 1 2 3
-  sub <n1> <n2> ...         Subtract numbers    e.g. sub 10 3 2
-  mul <n1> <n2> ...         Multiply numbers    e.g. mul 2 3 4
-  div <n1> <n2> ...         Divide numbers      e.g. div 100 5 2
-  solve <expr>              Evaluate expression e.g. solve 2 + 3 * 4
-  convert <val> <from> <to> Convert units       e.g. convert 100 cm m
-  help                      Show this message
-  done                      Exit
+  add <n1> <n2> ...          Add numbers          e.g. add 1 2 3
+  sub <n1> <n2> ...          Subtract numbers     e.g. sub 10 3 2
+  mul <n1> <n2> ...          Multiply numbers     e.g. mul 2 3 4
+  div <n1> <n2> ...          Divide numbers       e.g. div 100 5 2
+  solve <expr>               Evaluate expression  e.g. solve 2 + 3 * 4
+  convert <val> <from> <to>  Convert units        e.g. convert 100 cm m
+  percentage <part> <whole>  Calculate percentage e.g. percentage 10 100
+  help                       Show this message
+  done                       Exit
 
 Supported units for convert:
 ${getSupportedUnitsText()}
